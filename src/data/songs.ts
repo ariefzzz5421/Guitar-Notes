@@ -1,4 +1,4 @@
-export type Category = "trending" | "pop-indo" | "rock" | "dangdut";
+export type Category = "trending" | "pop-indo" | "rock" | "dangdut" | "top-50";
 export interface Section { name: string; chords: string[] }
 export interface Song {
   slug: string; title: string; artist: string; cat: Category; rank: number;
@@ -11,6 +11,7 @@ export const CATEGORIES: { slug: Category; name: string; desc: string; accent: s
   { slug: "pop-indo", name: "Pop Indo", desc: "Top 10 pop Indonesia — hit 2026 dan lagu wajib tongkrongan.", accent: "#38bdf8" },
   { slug: "rock", name: "Rock", desc: "Top 10 rock Indonesia plus dua riff global yang wajib bisa.", accent: "#f43f5e" },
   { slug: "dangdut", name: "Dangdut", desc: "Top 10 dangdut & koplo — dari Denny Caknan sampai Rhoma Irama.", accent: "#a78bfa" },
+  { slug: "top-50", name: "Top 50", desc: "Top 50 trending Indonesia (Spotify ID, 9 Des 2026) dalam kunci mudah.", accent: "#facc15" },
 ];
 const arp = (label: string) => ({ type: "Petikan", label, steps: [6, 3, 2, 1, 2, 3] });
 const strum = (label: string) => ({ type: "Strumming", label, steps: [6, 5, 4, 3, 2, 1, 2, 3] });
@@ -62,4 +63,6 @@ export const SONGS: Song[] = [
 {slug:"dangdut-jaran-goyang",title:"Jaran Goyang",artist:"Nella Kharisma",cat:"dangdut",rank:9,key:"— ⚠",bpm:null,diff:"Pemula",evidence:"Tonggak koplo yang mendefinisikan genre",sections:[{name:"Vamp (bentuk Em)",chords:["Em","D","Em"]}],pattern:chop("Vamp dua chord: chop, stop, senggakan"),note:"Tangan kanan perkusif yang menggendong lagu.",flag:"Kunci & BPM versi Nella belum terverifikasi."},
 {slug:"dangdut-begadang",title:"Begadang",artist:"Rhoma Irama",cat:"dangdut",rank:10,key:"— ⚠",bpm:null,diff:"Pemula",evidence:"Lagu judul album Soneta 1975–1980, raja dangdut",sections:[{name:"Verse (bentuk G)",chords:["G","Em","D","C","G"]},{name:"Chorus",chords:["G","C","D","G","F","G"]}],pattern:strum("Strum shuffle bersih, fill elektrik di celah"),note:"Dangdut klasik pra-koplo.",flag:"Kunci rekaman 70-an belum terverifikasi."},
 ];
+import { TOP50 } from "./top50";
+SONGS.push(...TOP50);
 export const songBySlug = (slug: string) => SONGS.find(s => s.slug === slug);

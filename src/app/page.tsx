@@ -12,7 +12,7 @@ export default function Home() {
           Petik lagunya,<br /><em className="text-amber-400">geser chord-nya.</em>
         </h1>
         <p className="mt-5 max-w-xl text-lg text-stone-400">
-          Empat puluh lagu — trending, pop Indo, rock, dangdut — dengan trainer petikan bersuara, diagram chord, dan transpose sekali ketuk.
+          Sembilan puluh lagu — Top 50 trending, pop Indo, rock, dangdut — dengan gitar 3D yang memainkan chord & petikannya, trainer bersuara, dan transpose sekali ketuk.
         </p>
         <div className="mt-8 max-w-xl"><SearchBox /></div>
       </section>
@@ -20,10 +20,10 @@ export default function Home() {
         <section key={cat.slug} className="py-8">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <h2 className="font-serif text-3xl font-bold text-stone-50 sm:text-4xl">Top 10 <span style={{ color: cat.accent }}>{cat.name}</span></h2>
+              <h2 className="font-serif text-3xl font-bold text-stone-50 sm:text-4xl">{cat.slug === "top-50" ? "Top 50" : "Top 10"} <span style={{ color: cat.accent }}>{cat.slug === "top-50" ? "Trending" : cat.name}</span></h2>
               <p className="mt-1 text-stone-400">{cat.desc}</p>
             </div>
-            <Link href={`/kategori/${cat.slug}`} className="flex shrink-0 items-center gap-1 rounded-full border border-stone-800 px-4 py-2 text-sm text-stone-200 transition hover:border-amber-500/60">
+            <Link href={cat.slug === "top-50" ? "/top-50" : `/kategori/${cat.slug}`} className="flex shrink-0 items-center gap-1 rounded-full border border-stone-800 px-4 py-2 text-sm text-stone-200 transition hover:border-amber-500/60">
               Semua <ArrowRight size={15} />
             </Link>
           </div>

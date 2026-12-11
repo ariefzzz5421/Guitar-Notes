@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, Gauge, KeyRound, BarChart3, TriangleAlert } from "lucide-react";
 import { SONGS, CATEGORIES, songBySlug } from "@/data/songs";
 import SongClient from "@/components/SongClient";
+import { ARTWORK } from "@/data/artwork";
 export function generateStaticParams() { return SONGS.map(s => ({ slug: s.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -22,9 +23,18 @@ export default async function SongPage({ params }: { params: Promise<{ slug: str
       <Link href={`/kategori/${cat.slug}`} className="inline-flex items-center gap-1.5 rounded-full border border-stone-800 px-3.5 py-2 text-sm text-stone-300 transition hover:border-amber-500/60">
         <ArrowLeft size={15} /> Top 10 {cat.name}
       </Link>
-      <p className="mt-8 font-mono text-sm" style={{ color: cat.accent }}>#{song.rank} {cat.name}</p>
-      <h1 className="mt-1 font-serif text-5xl font-bold leading-tight text-stone-50 sm:text-6xl">{song.title}</h1>
-      <p className="mt-2 text-xl text-stone-400">{song.artist}</p>
+      <div className="mt-8 flex items-end gap-5">
+        {ARTWORK[song.slug] && (
+          <img src={ARTWORK[song.slug].url} alt={`Sampul album ${ARTWORK[song.slug].album}`}
+            className="h-28 w-28 shrink-0 rounded-3xl object-cover shadow-2xl ring-1 ring-stone-800 sm:h-36 sm:w-36" />
+        )}
+        <div>
+          <p className="font-mono text-sm" style={{ color: cat.accent }}>#{song.rank} {cat.name}</p>
+          <h1 className="mt-1 font-serif text-5xl font-bold leading-tight text-stone-50 sm:text-6xl">{song.title}</h1>
+          <p className="mt-2 text-xl text-stone-400">{song.artist}</p>
+          {ARTWORK[song.slug] && <p className="mt-1 text-sm text-stone-500">Album: {ARTWORK[song.slug].album}</p>}
+        </div>
+      </div>
       <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
           { icon: KeyRound, label: "Kunci", value: song.key },

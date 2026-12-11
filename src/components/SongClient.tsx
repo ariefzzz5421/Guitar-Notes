@@ -5,6 +5,8 @@ import type { Song } from "@/data/songs";
 import { transposeChord, transposeKey, capoSuggestion } from "@/lib/music";
 import ChordDiagram from "./ChordDiagram";
 import Trainer from "./Trainer";
+import ChordSheet from "./ChordSheet";
+import AutoScroll from "./AutoScroll";
 
 export default function SongClient({ song }: { song: Song }) {
   const [shift, setShift] = useState(0);
@@ -79,6 +81,9 @@ export default function SongClient({ song }: { song: Song }) {
 
       <Trainer chords={mainSection.chords.map(c => transposeChord(c, shift))}
         steps={song.pattern.steps} bpm={song.bpm ?? 90} label={`${song.pattern.type} — ${song.pattern.label}`} />
+
+      <ChordSheet song={song} shift={shift} />
+      <AutoScroll />
     </div>
   );
 }

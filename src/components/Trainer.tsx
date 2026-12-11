@@ -2,12 +2,15 @@
 import { useEffect, useRef, useState } from "react";
 import { Play, Pause, Gauge } from "lucide-react";
 import { chordShape, OPEN_MIDI } from "@/lib/music";
+import dynamic from "next/dynamic";
+const Guitar3D = dynamic(() => import("./Guitar3D"), { ssr: false, loading: () => <div className="flex h-64 items-center justify-center text-sm text-stone-500 sm:h-80">Memuat gitar 3D…</div> });
 
 export default function Trainer({ chords, steps, bpm, label }: { chords: string[]; steps: number[]; bpm: number; label: string }) {
   const [playing, setPlaying] = useState(false);
   const [tempo, setTempo] = useState(Math.min(Math.max(bpm, 50), 160));
   const [step, setStep] = useState(-1);
   const [chordIdx, setChordIdx] = useState(0);
+  const [tick, setTick] = useState(0);
   const ctxRef = useRef<AudioContext | null>(null);
   const stateRef = useRef({ step: 0, chord: 0 });
   const chordsRef = useRef(chords); chordsRef.current = chords;
@@ -38,7 +41,7 @@ export default function Trainer({ chords, steps, bpm, label }: { chords: string[
       const idx = 6 - stringNum;
       const fret = shape[idx];
       if (fret >= 0) pluck(OPEN_MIDI[idx] + fret);
-      setStep(s.step % steps.length); setChordIdx(s.chord % chordsRef.current.length);
+      setStep(s.step % steps.length); setChordIdx(s.chord % chordsRef.current.length); setTick(t => t + 1);
       s.step++;
       if (s.step % steps.length === 0) s.chord++;
     }, (60 / tempo) * 500);
@@ -57,6 +60,9 @@ export default function Trainer({ chords, steps, bpm, label }: { chords: string[
           className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-amber-500 text-stone-950 transition active:scale-90">
           {playing ? <Pause size={24} /> : <Play size={24} className="ml-1" />}
         </button>
+      </div>
+      <div className="mt-2 overflow-hidden rounded-3xl bg-[radial-gradient(ellipse_at_center,#292524_0%,#0c0a09_75%)]">
+        <Guitar3D chord={chords[chordIdx % chords.length]} activeString={playing ? activeString : -1} playing={playing} tick={tick} />
       </div>
       <div className="mt-5 space-y-1.5" aria-hidden>
         {[6,5,4,3,2,1].map(n => (
